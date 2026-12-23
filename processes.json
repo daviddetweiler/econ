@@ -1,0 +1,39 @@
+{
+    "processes": {
+        "brew-beer": {
+            "inputs": {
+                "barley": 20
+            },
+            "outputs": {
+                "beer": 1
+            }
+        },
+        "brew-light-beer": {
+            "inputs": {
+                "barley": 5,
+                "bread": 1
+            },
+            "outputs": {
+                "light-beer": 1
+            }
+        },
+        "bake-bread": {
+            "inputs": {
+                "barley": 1
+            },
+            "outputs": {
+                "bread": 2
+            }
+        },
+        "mine-silver": {
+            "inputs": {
+                "beer": 10,
+                "light-beer": 20,
+                "bread": 20
+            },
+            "outputs": {
+                "silver": 1
+            }
+        }
+    }
+}
