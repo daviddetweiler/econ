@@ -40,6 +40,13 @@
             }
         }
     },
+    "prices": {
+        "barley": 1,
+        "beer": 20,
+        "bread": 0.5,
+        "light-beer": 4.5,
+        "silver": 300
+    },
     "targets": {
         "silver": 20
     }

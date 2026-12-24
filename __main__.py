@@ -73,10 +73,15 @@ def first_positive(vec: List[float]) -> int:
     return -1
 
 
-def apply_firm(state: List[float], firm: List[float], count: float) -> None:
+def apply_firm_production(state: List[float], firm: List[float], count: float) -> None:
     assert len(state) == len(firm)
     for n in range(len(state)):
         state[n] += count * firm[n]
+
+
+def get_firm_cost(firm: List[float], prices: List[float]) -> float:
+    assert len(firm) == len(prices)
+    return sum((a * b for a, b in zip(firm, prices)), 0.0)
 
 
 # Objective is to compute how many times each firm has to be ordered from to satisfy a target. I do not know under what
@@ -95,7 +100,7 @@ def reconcile(target: List[float], firms: Dict[int, List[float]], max_steps: int
         assert needed_id in firms
         needed_count = state[needed_id]
         units_from_firms[needed_id] += needed_count
-        apply_firm(state, firms[needed_id], needed_count)
+        apply_firm_production(state, firms[needed_id], needed_count)
 
     return None
 
@@ -131,19 +136,31 @@ def main() -> int:
         input_vec[out_id] -= 1.0
         firms[out_id] = input_vec
 
+    prices: List[float] = [0.0] * len(good_ids)
+    for good, price in scenario["prices"].items():
+        prices[good_ids[good]] = float(price)
+
     print("Goods:", good_ids)
     print("Targets:", targets)
     print("Firms:", firms)
+    print("Prices:", prices)
 
     firm_demand = reconcile(targets, firms, max_steps=50)
     if firm_demand is None:
         print("Failed to reconcile")
         return 1
 
+    firm_debts = [d * get_firm_cost(firms[o], prices) for o, d in enumerate(firm_demand)]
+
     goods_by_id = {v: k for k, v in good_ids.items()}
+    print("Total debt of firm -> exchange parenthesized")
     for n, count in enumerate(firm_demand):
         if count > 0.0:
-            print(f"{goods_by_id[n]}: {count}")
+            print(f"{goods_by_id[n]}: {count} ({firm_debts[n]})")
+
+    print("Exchange is owed a total of", sum(firm_debts, 0.0))
+    print("Exchange's outstanding debts to firms are", sum((d for d in firm_debts if d < 0.0), 0.0))
+    print("Exchange's outstanding debts owed by firms are", sum((d for d in firm_debts if d > 0.0), 0.0))
 
     return 0
 
