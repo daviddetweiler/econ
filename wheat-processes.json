@@ -1,0 +1,63 @@
+{
+    "processes": {
+        "farm": {
+            "inputs": {},
+            "outputs": {
+                "barley": 1
+            }
+        },
+        "brew-beer": {
+            "inputs": {
+                "barley": 20
+            },
+            "outputs": {
+                "beer": 1
+            }
+        },
+        "brew-light-beer": {
+            "inputs": {
+                "barley": 4,
+                "bread": 1
+            },
+            "outputs": {
+                "light-beer": 1
+            }
+        },
+        "bake-bread": {
+            "inputs": {
+                "barley": 1
+            },
+            "outputs": {
+                "bread": 2
+            }
+        },
+        "farm-wheat": {
+            "inputs": {},
+            "outputs": {
+                "wheat": 1
+            }
+        },
+        "mine-silver": {
+            "inputs": {
+                "beer": 10,
+                "light-beer": 20,
+                "bread": 20,
+                "wheat": 30
+            },
+            "outputs": {
+                "silver": 1
+            }
+        }
+    },
+    "prices": {
+        "barley": 17,
+        "beer": 340,
+        "bread": 8.5,
+        "light-beer": 76.5,
+        "silver": 5160,
+        "wheat": 2
+    },
+    "targets": {
+        "silver": 20
+    }
+}
